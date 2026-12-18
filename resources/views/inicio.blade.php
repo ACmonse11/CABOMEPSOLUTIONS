@@ -152,6 +152,77 @@
 
 @section('contenido')
 
+<style>
+html { scroll-behavior:smooth }
+.cm-home { overflow-x:clip; overflow-wrap:anywhere }
+.cm-home section { scroll-margin-top:90px }
+.cm-home .grid > * { min-width:0 }
+.cm-home h2 { text-wrap:balance }
+.cm-home summary::-webkit-details-marker { display:none }
+.cm-home summary span { flex:none }
+#inicio {
+    --header:85px;
+    min-height:0;
+    height:calc(100vh - var(--header));
+    height:calc(100svh - var(--header));
+}
+#inicio video { width:100%; height:100%; object-fit:cover; object-position:center }
+#hero-video-desktop { display:block }
+#hero-video-mobile { display:none }
+@media (orientation:portrait) and (max-width:1024px) {
+    #hero-video-desktop { display:none }
+    #hero-video-mobile { display:block }
+}
+#proyectos .grid > a { display:grid; isolation:isolate; min-height:21rem }
+#proyectos .grid > a > .proyecto-img {
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+}
+#proyectos .grid > a > div:last-child {
+    position:relative; align-self:end; background:linear-gradient(transparent,rgba(0,0,0,.82));
+}
+#proyectos .grid > a:focus-visible > div:last-child { transform:none; translate:none }
+#proyectos .grid > a:focus-visible p { opacity:1 }
+@media (hover:none), (pointer:coarse), (max-width:1023px) {
+    #proyectos .grid > a > div:last-child { transform:none; translate:none; background:linear-gradient(#0006,#000e) }
+    #proyectos .grid > a p { opacity:1 }
+}
+@media (max-width:1023px) {
+    #proyectos .grid, #servicios .grid, [aria-labelledby="titulo-sectores"] .grid {
+        grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem;
+    }
+    #proyectos .grid > a:last-child:nth-child(odd) { grid-column:1/-1 }
+    #proyectos > div > div:first-child { flex-wrap:wrap; gap:1rem }
+}
+@media (max-width:680px) {
+    #inicio { --header:73px }
+    .cm-home section:not(#inicio) { padding-block:2.75rem }
+    .cm-home h2 { font-size:clamp(1.5rem,6.8vw,2rem); line-height:1.18 }
+    .cm-home .mb-12, .cm-home .mb-16 { margin-bottom:1.75rem }
+    #servicios .grid, #proyectos .grid { grid-template-columns:minmax(0,1fr) }
+    #servicios article, #proyectos .grid > a > div:last-child { padding:1.25rem }
+    [aria-labelledby="titulo-sectores"] .grid { gap:.75rem }
+    [aria-labelledby="titulo-sectores"] article { padding:1.25rem .625rem }
+    #preguntas-frecuentes summary { padding:1rem; gap:.75rem; min-height:48px }
+    [aria-labelledby="titulo-cotizacion"] a { padding-inline:1rem; text-align:center; min-height:48px }
+    #inicio #cm-season output { bottom:12% }
+}
+@media (max-width:374px) {
+    [aria-labelledby="titulo-sectores"] .grid { grid-template-columns:1fr }
+}
+@media (max-height:480px) {
+    #inicio > a { display:none }
+    #inicio #cm-season svg { bottom:26% }
+    #inicio #cm-season output { bottom:5% }
+}
+@media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto }
+    .cm-home *, .cm-home *::before, .cm-home *::after { animation:none!important; transition:none!important }
+    .cm-home [data-aos] { opacity:1!important; transform:none!important }
+    #inicio > a { display:none }
+}
+</style>
+<div class="cm-home">
+
 
 {{-- ====================================================== --}}
 {{-- HERO PRINCIPAL --}}
@@ -168,11 +239,10 @@
 <!-- ========================= -->
 
 <video
-    autoplay
     muted
     loop
     playsinline
-    preload="metadata"
+    preload="none"
     id="hero-video-desktop"
     class="hidden md:block absolute inset-0 w-full h-full object-cover object-center"
 >
@@ -189,11 +259,10 @@
 <!-- ========================= -->
 
 <video
-    autoplay
     muted
     loop
     playsinline
-    preload="metadata"
+    preload="none"
     id="hero-video-mobile"
     class="block md:hidden absolute inset-0 w-full h-full object-cover object-center"
 >
@@ -205,6 +274,36 @@
 </video>
 
 
+
+    <div id="cm-season" hidden aria-hidden="true"><canvas></canvas><svg></svg><output></output></div>
+<script>
+    (() => {
+        const portrait = matchMedia('(orientation: portrait) and (max-width: 1024px)');
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        const desktop = document.getElementById('hero-video-desktop');
+        const mobile = document.getElementById('hero-video-mobile');
+        function syncVideo() {
+            const active = portrait.matches ? mobile : desktop;
+            const other = portrait.matches ? desktop : mobile;
+            other.pause();
+            other.controls = false;
+            active.muted = true;
+            active.playbackRate = 0.75;
+            active.controls = reduced.matches;
+            if (document.hidden || reduced.matches) {
+                active.pause();
+                return;
+            }
+            active.play().catch(() => {
+                if (active.paused) active.controls = true;
+            });
+        }
+        portrait.addEventListener('change', syncVideo);
+        reduced.addEventListener('change', syncVideo);
+        document.addEventListener('visibilitychange', syncVideo);
+        syncVideo();
+    })();
+</script>
 
     {{-- INDICADOR DE SCROLL --}}
     <a
@@ -858,7 +957,7 @@
                 data-aos-delay="200"
             >
  <img
-                        src="{{ asset('images/WESTIN CANCUN/WESTIN 6_20_11zon.webp') }}"
+                        src="{{ asset('images/306,sta maria CSL/STA MARIA FINALIZACION DE OBRA 002.webp') }}"
                         alt="The Zenith Office Hub"
                         class="proyecto-img"
                     >
@@ -883,11 +982,11 @@
                         class="text-yellow-400 text-xs font-bold
                                uppercase tracking-widest"
                     >
-                        Proyecto Instalaciones eléctricas, hidrosanitarias y HVAC
+                         Instalaciones hidráulicas y montaje de equipos en cuarto de máquinas
                     </span>
 
                     <h3 class="text-white text-xl font-bold mt-2">
-                        Hotel Westin Regina
+                       Lote 306_Santa Maria
                     </h3>
 
                     <p
@@ -896,7 +995,7 @@
                                transition-all duration-500
                                group-hover:opacity-100"
                     >
-                        Desarrollo integral para garantizar climatización eficiente, distribución segura y óptimo funcionamiento de la infraestructura hotelera.
+                       Se realizó excavación por medios manuales para alojar líneas hidráulicas.
                     </p>
                 </div>
             </a>
@@ -911,7 +1010,7 @@
                 data-aos-delay="200"
             >
                     <img
-                         src="{{ asset('images/ROYALTON PUERTO MORELOS QROO/ROYALTON PTO JUAREZ 10.webp') }}"
+                         src="{{ asset('images/ATELIER_COSTA MUJERES/ATELIER COSTA M FINALIZACION DE OBRA 002.webp') }}"
                         alt="Oceanic Sands Villas"
                         class="proyecto-img"
                     >
@@ -937,11 +1036,11 @@
                         class="text-yellow-400 text-xs font-bold
                                uppercase tracking-widest"
                     >
-                       Suministro e instalación de equipos eléctricos
+                         Suministro e instalación de equipos de bombeo, instalación de red de tuberías, válvulas y conexiones.
                     </span>
 
                     <h3 class="text-white text-xl font-bold mt-2">
-                        Hotel Royalton
+                         Atelier
                     </h3>
 
                     <p
@@ -950,7 +1049,7 @@
                                transition-all duration-500
                                group-hover:opacity-100"
                     >
-                        Montaje y puesta en operación de equipos especializados para asegurar el rendimiento de la infraestructura hotelera.
+                       Las redes de tubería de acero aislada y PVC están instaladas, con sus válvulas y conexiones terminadas.
                     </p>
                 </div>
             </a>
@@ -965,7 +1064,7 @@
                 data-aos-delay="300"
             >
    <img
-                         src="{{ asset('images/PLANET HOLLYWOOD/planet 3_9_11zon.webp') }}"
+                         src="{{ asset('images/CABO DEL SOL_PLAZA_ANIMA_CSL/CABO DEL SOL PZA ANIMAS FINALIZACION DE OBRA 001.webp') }}"
                         alt="Skyline Luxury Apartments"
                         class="proyecto-img"
                     >
@@ -990,11 +1089,11 @@
                         class="text-yellow-400 text-xs font-bold
                                uppercase tracking-widest"
                     >
-                        Instalaciones eléctricas, hidrosanitarias y HVAC
+                        Instalaciones hidrosanitarias y suministro e instalación de equipos.
                     </span>
 
                     <h3 class="text-white text-xl font-bold mt-2">
-                        Planet Hollywood
+                        Plaza anima
                     </h3>
 
                     <p
@@ -1003,7 +1102,8 @@
                                transition-all duration-500
                                group-hover:opacity-100"
                     >
-                        Integración técnica orientada a garantizar eficiencia energética, climatización y funcionamiento confiable del complejo hotelero.
+                        Se realizaron pruebas de funcionamiento, balanceo de aire y medición de temperatura de inyección (14°C - 16°C).
+Termostatos operando correctamente, con control independiente por local.
                     </p>
                 </div>
             </a>
@@ -1689,104 +1789,5 @@
 </section>
 
 
+</div>
 @endsection
-
-
-{{-- ====================================================== --}}
-{{-- ESTILOS --}}
-{{-- ====================================================== --}}
-
-@push('styles')
-
-<style>
-    html {
-        scroll-behavior: smooth;
-    }
-
-    summary::-webkit-details-marker {
-        display: none;
-    }
-
-    /* Video para celular */
-    @media (max-width: 768px) {
-        #hero-video {
-            width: 100%;
-            height: 100%;
-            min-width: 100%;
-            min-height: 100%;
-            object-fit: cover;
-            object-position: center center;
-        }
-    }
-
-    /* Video para computadora */
-    @media (min-width: 769px) {
-        #hero-video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center center;
-        }
-    }
-
-    /* Reduce animaciones para usuarios que lo soliciten */
-    @media (prefers-reduced-motion: reduce) {
-        html {
-            scroll-behavior: auto;
-        }
-
-        *,
-        *::before,
-        *::after {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
-        }
-    }
-</style>
-
-@endpush
-
-
-{{-- ====================================================== --}}
-{{-- SCRIPTS --}}
-{{-- ====================================================== --}}
-
-@push('scripts')
-
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        document.addEventListener('DOMContentLoaded', function () {
-
-    const videos = document.querySelectorAll('video');
-
-    videos.forEach(function(video){
-
-        video.playbackRate = 0.75;
-
-        video.play().catch(function(){
-
-        });
-
-    });
-
-});
-
-        if (!heroVideo) {
-            return;
-        }
-
-        heroVideo.playbackRate = 0.75;
-
-        const playPromise = heroVideo.play();
-
-        if (playPromise !== undefined) {
-            playPromise.catch(function () {
-                // Algunos navegadores pueden bloquear la reproducción
-                // automática. El sitio seguirá funcionando normalmente.
-            });
-        }
-    });
-</script>
-
-@endpush
