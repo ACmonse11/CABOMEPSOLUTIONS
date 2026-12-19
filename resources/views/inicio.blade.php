@@ -152,77 +152,6 @@
 
 @section('contenido')
 
-<style>
-html { scroll-behavior:smooth }
-.cm-home { overflow-x:clip; overflow-wrap:anywhere }
-.cm-home section { scroll-margin-top:90px }
-.cm-home .grid > * { min-width:0 }
-.cm-home h2 { text-wrap:balance }
-.cm-home summary::-webkit-details-marker { display:none }
-.cm-home summary span { flex:none }
-#inicio {
-    --header:85px;
-    min-height:0;
-    height:calc(100vh - var(--header));
-    height:calc(100svh - var(--header));
-}
-#inicio video { width:100%; height:100%; object-fit:cover; object-position:center }
-#hero-video-desktop { display:block }
-#hero-video-mobile { display:none }
-@media (orientation:portrait) and (max-width:1024px) {
-    #hero-video-desktop { display:none }
-    #hero-video-mobile { display:block }
-}
-#proyectos .grid > a { display:grid; isolation:isolate; min-height:21rem }
-#proyectos .grid > a > .proyecto-img {
-    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-}
-#proyectos .grid > a > div:last-child {
-    position:relative; align-self:end; background:linear-gradient(transparent,rgba(0,0,0,.82));
-}
-#proyectos .grid > a:focus-visible > div:last-child { transform:none; translate:none }
-#proyectos .grid > a:focus-visible p { opacity:1 }
-@media (hover:none), (pointer:coarse), (max-width:1023px) {
-    #proyectos .grid > a > div:last-child { transform:none; translate:none; background:linear-gradient(#0006,#000e) }
-    #proyectos .grid > a p { opacity:1 }
-}
-@media (max-width:1023px) {
-    #proyectos .grid, #servicios .grid, [aria-labelledby="titulo-sectores"] .grid {
-        grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem;
-    }
-    #proyectos .grid > a:last-child:nth-child(odd) { grid-column:1/-1 }
-    #proyectos > div > div:first-child { flex-wrap:wrap; gap:1rem }
-}
-@media (max-width:680px) {
-    #inicio { --header:73px }
-    .cm-home section:not(#inicio) { padding-block:2.75rem }
-    .cm-home h2 { font-size:clamp(1.5rem,6.8vw,2rem); line-height:1.18 }
-    .cm-home .mb-12, .cm-home .mb-16 { margin-bottom:1.75rem }
-    #servicios .grid, #proyectos .grid { grid-template-columns:minmax(0,1fr) }
-    #servicios article, #proyectos .grid > a > div:last-child { padding:1.25rem }
-    [aria-labelledby="titulo-sectores"] .grid { gap:.75rem }
-    [aria-labelledby="titulo-sectores"] article { padding:1.25rem .625rem }
-    #preguntas-frecuentes summary { padding:1rem; gap:.75rem; min-height:48px }
-    [aria-labelledby="titulo-cotizacion"] a { padding-inline:1rem; text-align:center; min-height:48px }
-    #inicio #cm-season output { bottom:12% }
-}
-@media (max-width:374px) {
-    [aria-labelledby="titulo-sectores"] .grid { grid-template-columns:1fr }
-}
-@media (max-height:480px) {
-    #inicio > a { display:none }
-    #inicio #cm-season svg { bottom:26% }
-    #inicio #cm-season output { bottom:5% }
-}
-@media (prefers-reduced-motion:reduce) {
-    html { scroll-behavior:auto }
-    .cm-home *, .cm-home *::before, .cm-home *::after { animation:none!important; transition:none!important }
-    .cm-home [data-aos] { opacity:1!important; transform:none!important }
-    #inicio > a { display:none }
-}
-</style>
-<div class="cm-home">
-
 
 {{-- ====================================================== --}}
 {{-- HERO PRINCIPAL --}}
@@ -239,10 +168,11 @@ html { scroll-behavior:smooth }
 <!-- ========================= -->
 
 <video
+    autoplay
     muted
     loop
     playsinline
-    preload="none"
+    preload="metadata"
     id="hero-video-desktop"
     class="hidden md:block absolute inset-0 w-full h-full object-cover object-center"
 >
@@ -259,10 +189,11 @@ html { scroll-behavior:smooth }
 <!-- ========================= -->
 
 <video
+    autoplay
     muted
     loop
     playsinline
-    preload="none"
+    preload="metadata"
     id="hero-video-mobile"
     class="block md:hidden absolute inset-0 w-full h-full object-cover object-center"
 >
@@ -276,33 +207,154 @@ html { scroll-behavior:smooth }
 
 
     <div id="cm-season" hidden aria-hidden="true"><canvas></canvas><svg></svg><output></output></div>
+<!-- CABOMEP | Temporada 2026–2027 -->
+<style>
+#cm-lights,#cm-season{pointer-events:none;position:absolute;left:0;width:100%;overflow:hidden;user-select:none}
+#cm-lights{top:100%;height:22px;display:flex;justify-content:space-around;background:linear-gradient(#252017 1px,transparent 1px)}
+#cm-lights[hidden],#cm-season[hidden]{display:none}
+#cm-lights i{width:6px;height:9px;border-radius:2px 2px 60% 60%;background:currentColor;box-shadow:0 0 7px currentColor,0 0 14px currentColor;animation:cmGlow 2.8s ease-in-out infinite alternate}
+#cm-season{top:0;height:100%;z-index:5;color:#fff5cc}
+#cm-season canvas{width:100%;height:100%;display:block}
+#cm-season svg{position:absolute;left:4%;bottom:15%;width:clamp(96px,16vw,254px);max-height:44%;filter:drop-shadow(0 1px 3px #140e04) drop-shadow(0 0 5px #ffb40088)}
+#cm-season path[move]{stroke-dasharray:1;animation:cmTrace 2.4s ease-out both}
+#cm-season circle,#cm-season polygon{animation:cmGlow 1.8s ease-in-out infinite alternate}
+#cm-season output{position:absolute;bottom:11%;left:4%;font:600 clamp(14px,2vw,24px) system-ui;letter-spacing:.08em;text-shadow:0 1px 5px #000;background:#1119;border-radius:6px;padding:5px 10px}
+#cm-season output:empty{display:none}
+@keyframes cmGlow{from{opacity:.45}to{opacity:1}}
+@keyframes cmTrace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:640px){#cm-lights i:nth-child(even){display:none}#cm-season svg{bottom:21%}#cm-season output{bottom:16%}}
+@media(prefers-reduced-motion:reduce){#cm-lights i,#cm-season *{animation:none!important}}
+</style>
 <script>
-    (() => {
-        const portrait = matchMedia('(orientation: portrait) and (max-width: 1024px)');
-        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-        const desktop = document.getElementById('hero-video-desktop');
-        const mobile = document.getElementById('hero-video-mobile');
-        function syncVideo() {
-            const active = portrait.matches ? mobile : desktop;
-            const other = portrait.matches ? desktop : mobile;
-            other.pause();
-            other.controls = false;
-            active.muted = true;
-            active.playbackRate = 0.75;
-            active.controls = reduced.matches;
-            if (document.hidden || reduced.matches) {
-                active.pause();
-                return;
-            }
-            active.play().catch(() => {
-                if (active.paused) active.controls = true;
-            });
+(() => {
+    // Cambiar auto por navidad, cierre, cuenta, fiesta, enero u off para probar.
+    const modo = 'auto';
+    const midnight = Date.parse('2027-01-01T00:00:00-05:00');
+    function season(now) {
+        const d=(now-midnight)/86400000;
+        if(d < -31 || d >= 31) return 'off';
+        return d < -6 ? 'navidad' : d < -1 ? 'cierre' : d < 0 ? 'cuenta' : d < 6 ? 'fiesta' : 'enero';
+    }
+    // El layout de temporada ya incluye su propio controlador.
+    if(document.getElementById('cm-lights')) return;
+    const lights=document.createElement('div');
+    lights.id='cm-lights';
+    lights.hidden=true;
+    lights.setAttribute('aria-hidden','true');
+    const header=document.querySelector('header');
+    if(header) header.append(lights);
+    else {
+        lights.style.cssText='top:0;z-index:6';
+        document.getElementById('inicio').append(lights);
+    }
+    for(let i=0;i<40;i++){
+        const bulb=document.createElement('i');
+        bulb.style.color=['#ffb400','#fff6da','#ffc859','#fff'][i%4];
+        bulb.style.animationDelay=-i*.24+'s';
+        lights.append(bulb);
+    }
+    const panel=document.getElementById('cm-season');
+    const canvas=panel?.querySelector('canvas'),ctx=canvas?.getContext('2d');
+    const art=panel?.querySelector('svg'),label=panel?.querySelector('output');
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    let current,visible=false,frame,last=0,t=0,w,h;
+    function circuit(shape){
+        art.replaceChildren();
+        function add(tag,attributes){
+            const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+            for(const [key,val] of Object.entries(attributes)) el.setAttribute(key,val);
+            art.append(el);
+            return el;
         }
-        portrait.addEventListener('change', syncVideo);
-        reduced.addEventListener('change', syncVideo);
-        document.addEventListener('visibilitychange', syncVideo);
-        syncVideo();
-    })();
+        const line=(d,delay)=>add('path',{d,stroke:'#ffce61','stroke-width':2.3,fill:'none',pathLength:1,move:'','stroke-linejoin':'round'}).style.animationDelay=delay+'s';
+        const node=(x,y,i)=>add('circle',{cx:x,cy:y,r:3,fill:'#fff7dc'}).style.animationDelay=-i*.31+'s';
+        if(shape==='navidad'){
+            art.setAttribute('viewBox','0 0 200 242');
+            line('M100 230V34',0);
+            for(let i=0;i<8;i++)for(const side of [-1,1]){
+                const x=100+side*(19+i*9), y=64+i*20;
+                line('M100 '+(y-26)+' l'+side*14+' 14 H'+x+' v12',.12*(7-i));
+                node(x,y,i);
+            }
+            add('polygon',{points:'100,3 106,17 122,18 110,29 113,44 100,36 87,44 90,29 78,18 94,17',fill:'#fff0aa'});
+        }else{
+            art.setAttribute('viewBox','0 0 200 88');
+            const two='m0 10 h28 l6 6 v15 l-6 6 h-22 l-6 6 v19 h34';
+            [two,'m6 10 h22 l6 6 v40 l-6 6 h-22 l-6 -6 v-40 z',two,'m0 10 h34 v14 l-23 23 v15'].forEach((d,i)=>{
+                const x=7+i*50; line('M'+x+' 0 '+d,i*.2);node(x+(i===1?6:0),10,i);
+            });
+            line('M6 78 H70 L76 72 H192',.45);node(192,72,2);
+        }
+    }
+    const dots=Array.from({length:44},()=>[Math.random(),Math.random(),Math.random()]);
+    function paint(){
+        ctx.clearRect(0,0,w,h);
+        ctx.lineWidth=1.3;
+        for(const side of [0,1]){
+            ctx.save();if(side){ctx.translate(w,0);ctx.scale(-1,1)}
+            for(let j=0;j<3;j++){
+                const y=h*(.22+j*.038+side*.34),x=w*(.055+j*.018);
+                ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(x,y);ctx.lineTo(x+22,y-22);ctx.lineTo(x+22,y-62);
+                ctx.strokeStyle='#ffd57966';ctx.stroke();
+                ctx.setLineDash([16,500]);ctx.lineDashOffset=25-((t*60+j*42)%340);
+                ctx.strokeStyle='#fff5c9';ctx.stroke();ctx.setLineDash([]);
+                ctx.fillStyle='#ffcb55';ctx.beginPath();ctx.arc(x+22,y-62,2.5,0,7);ctx.fill();
+            }
+            ctx.restore();
+        }
+        dots.slice(0,w<640?18:44).forEach(([a,b,c],i)=>{
+            const p=(b+t*(.026+c*.026))%1;
+            ctx.globalAlpha=Math.sin(p*Math.PI)*.8;
+            ctx.fillStyle=i%2?'#fff':'#ffc64e';
+            ctx.beginPath();ctx.arc(a*w+10*Math.sin(t+a*45),h*(1-p),.7+c*1.6,0,7);ctx.fill();
+        });
+        if(current==='fiesta')for(let j=0;j<2;j++){
+            const p=(t/4+.18+j*.5)%1;
+            ctx.globalAlpha=(1-p)**2;ctx.fillStyle=j?'#fff':'#ffcc62';
+            for(let k=0;k<52;k++){
+                const radius=Math.min(w,h)*.18*Math.sqrt(p)*(1+k%3*.15);
+                ctx.fillRect(w*(j?.79:.23)+radius*Math.cos(k*2.4),h*(.24+p*p*.18)+radius*Math.sin(k*2.4),3,3);
+            }
+        }
+        ctx.globalAlpha=1;
+    }
+    function loop(now){
+        if(now-last>=33){t+=Math.min(.08,(now-last)/1000);last=now;paint()}
+        frame=requestAnimationFrame(loop);
+    }
+    function refresh(){
+        cancelAnimationFrame(frame);
+        if(!ctx||!visible||current==='off'||document.hidden)return;
+        w=panel.clientWidth;h=panel.clientHeight;
+        const scale=Math.min(devicePixelRatio,1.5);
+        canvas.width=w*scale;canvas.height=h*scale;ctx.setTransform(scale,0,0,scale,0,0);
+        paint();last=performance.now();
+        if(!motion.matches)frame=requestAnimationFrame(loop);
+    }
+    function update(){
+        const now=Date.now(),next=modo==='auto'?season(now):modo;
+        if(next!==current){
+            current=next;
+            lights.hidden=!['navidad','cierre','cuenta','fiesta'].includes(next);
+            if(panel){
+                panel.hidden=next==='off';label.textContent='';
+                if(!panel.hidden)circuit(next);
+                refresh();
+            }
+        }
+        if(panel&&current==='cuenta'){
+            const seconds=modo==='auto'?Math.max(0,Math.ceil((midnight-now)/1000)):86400-Math.floor(now/1000)%86400;
+            label.textContent=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(v=>String(v).padStart(2,'0')).join(':');
+        }
+    }
+    if(panel){
+        new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(panel.parentElement);
+        new ResizeObserver(refresh).observe(panel.parentElement);
+        motion.addEventListener('change',refresh);
+    }
+    document.addEventListener('visibilitychange',()=>{update();refresh()});
+    update();setInterval(update,1000);
+})();
 </script>
 
     {{-- INDICADOR DE SCROLL --}}
@@ -957,7 +1009,7 @@ html { scroll-behavior:smooth }
                 data-aos-delay="200"
             >
  <img
-                        src="{{ asset('images/306,sta maria CSL/STA MARIA FINALIZACION DE OBRA 002.webp') }}"
+                        src="{{ asset('images\306,sta maria CSL\STA MARIA FINALIZACION DE OBRA 002.webp') }}"
                         alt="The Zenith Office Hub"
                         class="proyecto-img"
                     >
@@ -986,7 +1038,7 @@ html { scroll-behavior:smooth }
                     </span>
 
                     <h3 class="text-white text-xl font-bold mt-2">
-                       Lote 306_Santa Maria
+                       Lote 306 Santa Maria
                     </h3>
 
                     <p
@@ -1010,7 +1062,7 @@ html { scroll-behavior:smooth }
                 data-aos-delay="200"
             >
                     <img
-                         src="{{ asset('images/ATELIER_COSTA MUJERES/ATELIER COSTA M FINALIZACION DE OBRA 002.webp') }}"
+                         src="{{ asset('images\ATELIER_COSTA MUJERES\finalizacion-obra-equipos-filtracion.webp') }}"
                         alt="Oceanic Sands Villas"
                         class="proyecto-img"
                     >
@@ -1064,7 +1116,7 @@ html { scroll-behavior:smooth }
                 data-aos-delay="300"
             >
    <img
-                         src="{{ asset('images/CABO DEL SOL_PLAZA_ANIMA_CSL/CABO DEL SOL PZA ANIMAS FINALIZACION DE OBRA 001.webp') }}"
+                         src="{{ asset('images\CABO DEL SOL_PLAZA_ANIMA_CSL\finalizacion-obra-terminacion-obra.webp') }}"
                         alt="Skyline Luxury Apartments"
                         class="proyecto-img"
                     >
@@ -1093,7 +1145,7 @@ html { scroll-behavior:smooth }
                     </span>
 
                     <h3 class="text-white text-xl font-bold mt-2">
-                        Plaza anima
+                        Plaza Anima
                     </h3>
 
                     <p
@@ -1405,7 +1457,6 @@ Termostatos operando correctamente, con control independiente por local.
 
         </div>
 
-
         <!-- LOGOS -->
         <div class="flex flex-wrap items-center justify-center
                     gap-x-10 gap-y-8 sm:gap-x-14 lg:gap-x-16">
@@ -1417,15 +1468,14 @@ Termostatos operando correctamente, con control independiente por local.
                         grayscale hover:grayscale-0
                         transition-all duration-300">
 
-                <img
-                    src="{{ asset('images/clientes/IMSS.webp') }}"
-                    alt="Cliente CABOMEP Solutions"
-                    class="max-w-full max-h-12 object-contain"
-                    loading="lazy"
-                >
+               <img
+    src="{{ asset('images/CLIENTES/IMSS.webp') }}"
+    alt="IMSS"
+    class="max-w-full max-h-12 object-contain"
+    loading="lazy"
+>
 
             </div>
-
 
             <!-- LOGO 2 -->
             <div class="flex items-center justify-center
@@ -1434,15 +1484,14 @@ Termostatos operando correctamente, con control independiente por local.
                         grayscale hover:grayscale-0
                         transition-all duration-300">
 
-                <img
-                    src="{{ asset('images/clientes/LOGO REPSE.webp') }}"
-                    alt="Cliente CABOMEP Solutions"
-                    class="max-w-full max-h-12 object-contain"
-                    loading="lazy"
-                >
+               <img
+    src="{{ asset('images/CLIENTES/LOGO REPSE.webp') }}"
+    alt="REPSE"
+    class="max-w-full max-h-12 object-contain"
+    loading="lazy"
+>
 
             </div>
-
 
             <!-- LOGO 3 -->
             <div class="flex items-center justify-center
@@ -1451,15 +1500,14 @@ Termostatos operando correctamente, con control independiente por local.
                         grayscale hover:grayscale-0
                         transition-all duration-300">
 
-                <img
-                    src="{{ asset('images/clientes/SEMARNAT.webp') }}"
-                    alt="Cliente CABOMEP Solutions"
-                    class="max-w-full max-h-12 object-contain"
-                    loading="lazy"
-                >
+               <img
+    src="{{ asset('images/CLIENTES/SEMARNAT.webp') }}"
+    alt="SEMARNAT"
+    class="max-w-full max-h-12 object-contain"
+    loading="lazy"
+>
 
             </div>
-
 
             <!-- LOGO 4 -->
             <div class="flex items-center justify-center
@@ -1468,18 +1516,14 @@ Termostatos operando correctamente, con control independiente por local.
                         grayscale hover:grayscale-0
                         transition-all duration-300">
 
-                <img
-                    src="{{ asset('images/clientes/STPS LOGO.webp') }}"
-                    alt="Cliente CABOMEP Solutions"
-                    class="max-w-full max-h-12 object-contain"
-                    loading="lazy"
-                >
+               <img
+    src="{{ asset('images/CLIENTES/STPS LOGO.webp') }}"
+    alt="STPS"
+    class="max-w-full max-h-12 object-contain"
+    loading="lazy"
+>
 
             </div>
-
-
-
-
 
         </div>
 
@@ -1789,5 +1833,104 @@ Termostatos operando correctamente, con control independiente por local.
 </section>
 
 
-</div>
 @endsection
+
+
+{{-- ====================================================== --}}
+{{-- ESTILOS --}}
+{{-- ====================================================== --}}
+
+@push('styles')
+
+<style>
+    html {
+        scroll-behavior: smooth;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    /* Video para celular */
+    @media (max-width: 768px) {
+        #hero-video {
+            width: 100%;
+            height: 100%;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            object-position: center center;
+        }
+    }
+
+    /* Video para computadora */
+    @media (min-width: 769px) {
+        #hero-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+        }
+    }
+
+    /* Reduce animaciones para usuarios que lo soliciten */
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+</style>
+
+@endpush
+
+
+{{-- ====================================================== --}}
+{{-- SCRIPTS --}}
+{{-- ====================================================== --}}
+
+@push('scripts')
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function () {
+
+    const videos = document.querySelectorAll('video');
+
+    videos.forEach(function(video){
+
+        video.playbackRate = 0.75;
+
+        video.play().catch(function(){
+
+        });
+
+    });
+
+});
+
+        if (!heroVideo) {
+            return;
+        }
+
+        heroVideo.playbackRate = 0.75;
+
+        const playPromise = heroVideo.play();
+
+        if (playPromise !== undefined) {
+            playPromise.catch(function () {
+                // Algunos navegadores pueden bloquear la reproducción
+                // automática. El sitio seguirá funcionando normalmente.
+            });
+        }
+    });
+</script>
+
+@endpush

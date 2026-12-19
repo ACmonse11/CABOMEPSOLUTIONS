@@ -256,7 +256,7 @@
                 >
 
                     <img
-                        src="{{ asset('images\CBTIS\inicio-obra-preparacion-inicial.webp') }}"
+                        src="{{ asset('images\CBTIS\CBTIS 01.webp') }}"
                         alt="Skyline Luxury Apartments"
                         class="proyecto-img"
                     >
@@ -393,7 +393,7 @@
                 </a>
             </div>
 
-              {{-- <!-- CARD 7 -->
+              <!-- CARD 7 -->
             <div
                 class="proyecto"
                 data-categoria="Departamentos"
@@ -406,7 +406,7 @@
                 >
 
                     <img
-                        src="{{ asset('images\DPTOS COYOTE\DEPTOS COYOTE FINALIZACION DE OBRA 001.webp') }}"
+                        src="{{ asset('images\DPTOS COYOTE\deptos-coyote-proceso-de-obra-025.webp') }}"
                         alt="Skyline Luxury Apartments"
                         class="proyecto-img"
                     >
@@ -506,7 +506,7 @@
                 >
 
                     <img
-                        src="{{ asset('images\ISSTE CSL\9.-ISSTE CSL FINALIZACION DE OBRA 002.webp') }}"
+                        src="{{ asset('images\ISSTE CSL\9-isste-csl-finalizacion-de-obra-002.webp') }}"
                         alt="Skyline Luxury Apartments"
                         class="proyecto-img"
                     >
@@ -706,7 +706,7 @@
                 >
 
                     <img
-                        src="{{ asset('images\OBRA_PUBLICA_SANITARIA_GOBIERNO DE SJC\13.-OBRA_PUBLICA_SANITARIA_GOBIERNO DE SJC FINALIZACION DE OBRA 006.webp') }}"
+                        src="{{ asset('images\OBRA_PUBLICA_SANITARIA_GOBIERNO DE SJC\13-obra-publica-sanitaria-gobierno-de-sjc-proceso-de-obra-001.webp') }}"
                         alt="Skyline Luxury Apartments"
                         class="proyecto-img"
                     >
@@ -806,7 +806,7 @@
                 >
 
                     <img
-                        src="{{ asset('images\PALMILLA_PARK_19\15.-PALMILLA_PARK_19 PROCESO DE OBRA 007.webp') }}"
+                        src="{{ asset('images\PALMILLA_PARK_19\15-palmilla-park-19-proceso-de-obra-007.webp') }}"
                         alt="Skyline Luxury Apartments"
                         class="proyecto-img"
                     >
@@ -856,7 +856,7 @@
                 >
 
                     <img
-                        src="{{ asset('images\WESTIN_REGINA_ZONA HOTELERA, CANCUN_QUINTANA_ROO\16.-WESTIN_REGINA_ZONA HOTELERA, CANCUN_QUINTANA_ROO FINALIZACION DE OBRA 003.webp') }}"
+                        src="{{ asset('images\WESTIN_REGINA_ZONA HOTELERA, CANCUN_QUINTANA_ROO\inicio-obra-condiciones-iniciales.webp') }}"
                         alt="Skyline Luxury Apartments"
                         class="proyecto-img"
                     >
@@ -1106,7 +1106,7 @@
                 >
 
                     <img
-                        src="{{ asset('images\TABOO, MAMACITA_ MEDANO\21.-TABOO, MAMACITA_ MEDANO FINALIZACION DE OBRA 004.webp') }}"
+                        src="{{ asset('images\TABOO, MAMACITA_ MEDANO\21-taboo-mamacita-medano-finalizacion-de-obra-006.webp') }}"
                         alt="Skyline Luxury Apartments"
                         class="proyecto-img"
                     >
@@ -1341,7 +1341,7 @@
                     </div>
 
                 </a>
-            </div> --}}
+            </div>
 
 
 

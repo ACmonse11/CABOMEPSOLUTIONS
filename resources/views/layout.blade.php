@@ -410,7 +410,7 @@
     </footer>
 
     {{-- WhatsApp --}}
-    <div class="fixed bottom-5 right-5 z-50 flex items-center gap-3">
+    <div class="cm-social">
 
         {{-- Mensaje --}}
         <div id="whatsapp-text"
@@ -459,7 +459,7 @@
     rel="noopener noreferrer"
     aria-label="Visitar Facebook de CABOMEP Solutions"
     title="Síguenos en Facebook"
-    class="fixed right-5 bottom-24 z-50
+    class="cm-facebook
            w-14 h-14 rounded-full
            flex items-center justify-center
            shadow-xl transition-all duration-300
@@ -597,6 +597,23 @@
 #cm-header .cm-desktop{display:flex;white-space:nowrap}
 #menu-btn,#menu{display:none}
 body>footer .grid>* ,body>footer .flex>*{min-width:0;overflow-wrap:anywhere}
+
+.cm-social{
+ --size:56px; --edge:20px;
+ position:fixed; z-index:50; display:flex; flex-direction:column-reverse;
+ align-items:center; gap:20px;
+ right:calc(var(--edge) + env(safe-area-inset-right,0px));
+ bottom:calc(var(--edge) + env(safe-area-inset-bottom,0px));
+}
+.cm-social>a{display:flex;position:relative;align-items:center;justify-content:center;width:var(--size);height:var(--size);border-radius:50%}
+.cm-social>a>svg{width:50%;height:50%}
+.cm-social #whatsapp-text{position:absolute;right:calc(100% + 14px);bottom:calc(var(--size) / 2);transform:translateY(50%);width:max-content}
+.cm-social .animate-ping{animation:cmSocialPulse 2s ease-out infinite;pointer-events:none}
+@keyframes cmSocialPulse{from{transform:scale(1);opacity:.4}to{transform:scale(1.32);opacity:0}}
+@media(max-width:680px),(max-height:480px){
+ .cm-social{--size:48px;--edge:14px;gap:16px}
+}
+@media(prefers-reduced-motion:reduce){.cm-social .animate-ping{animation:none}}
 body>footer img{max-width:100%;height:auto;max-height:80px;object-fit:contain}
 body>footer .grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.5fr);gap:32px}
 body>footer .grid>div:first-child{grid-column:auto}
@@ -623,9 +640,6 @@ body>footer .grid>div:first-child{grid-column:auto}
  body>footer .grid{grid-template-columns:minmax(0,1fr);gap:24px}
  body>footer .py-16{padding-block:36px}
  body>footer>div:last-child{text-align:center;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
- body>div.fixed,body>a.fixed{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
- body>a.fixed{bottom:calc(70px + env(safe-area-inset-bottom))}
- body>div.fixed>a,body>a.fixed{width:46px;height:46px}
  #whatsapp-text{display:none}
 }
 @media(max-width:480px){#cm-lights i:nth-child(4n+3){display:none}}
